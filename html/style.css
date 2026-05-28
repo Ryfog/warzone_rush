@@ -1,0 +1,45 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:transparent; width:100vw; height:100vh; overflow:hidden; }
+
+#container {
+    width:100vw; height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(0,0,0,0.2);
+    animation:fadeIn .3s ease-out;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+#screen-wrap {
+    position:relative;
+    border:6px solid #5a3a00;
+    border-radius:4px;
+    box-shadow:
+        0 0 0 2px #FFD700,
+        0 0 28px #FFD700,
+        0 0 65px rgba(255,200,0,0.35);
+    background:#000;
+    overflow:hidden;
+}
+
+#gameCanvas {
+    display:block; width:800px; height:520px;
+    image-rendering:pixelated; cursor:none;
+}
+
+#scanlines {
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.08) 3px,rgba(0,0,0,.08) 4px);
+    pointer-events:none; z-index:10;
+}
+
+#vignette {
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%);
+    pointer-events:none; z-index:11;
+}
+
+#esc-hint {
+    position:fixed; bottom:12px; right:16px;
+    color:rgba(255,255,255,.4); font-family:monospace; font-size:11px;
+    pointer-events:none; z-index:50;
+}
